@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Psicotécnica - MARYTER</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/dexie.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="prueba-header">
+                <img src="Sin-titulo-1.png" alt="MARYTER" style="width: 150px; margin-bottom: 15px;">
+                <h3>Prueba Psicotécnica</h3>
+                <p id="nombre-candidato"></p>
+            </div>
+            
+            <div id="pregunta-container"></div>
+        </div>
+    </div>
+    
+    <script src="js/db.js"></script>
+    <script src="js/preguntas.js"></script>
+    <script src="js/test.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initDB();
+            
+            const params = new URLSearchParams(window.location.search);
+            const cedula = params.get('cedula');
+            
+            if (!cedula) {
+                alert('No se proporcionó cédula');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const candidato = await obtenerCandidato(cedula);
+            if (candidato) {
+                document.getElementById('nombre-candidato').textContent = candidato.nombre + ' - ' + cedula;
+            }
+            
+            iniciarPrueba(cedula);
+        });
+    </script>
+</body>
+</html>
